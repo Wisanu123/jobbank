@@ -9,11 +9,17 @@ function checkNID() {
 
 function checkWorkDays() {
   let num = (document.getElementById("workDays").value).trim();
-  if (isNaN(num)) {
+  if (num === "" || isNaN(num)) {
     return false;
-  } else {
-	return true;
   }
+
+  num = parseInt(num);
+
+  if (num < 1 || num > 6) {
+    return false;
+  }
+
+  return true;
 }
 
 function checkGender() {
