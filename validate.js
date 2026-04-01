@@ -1,6 +1,6 @@
 function checkNID() {
   let nid = (document.getElementById("nid").value).trim();
-  if(isNaN(nid)){
+  if(!/^\d{13}$/.test(nid)){
 	return false;
   }else{
 	return true;
@@ -27,7 +27,7 @@ function validateForm(){
 		  document.getElementById("workDays").focus();
 		  return false;
 		}else{
-			total = payRateCalculate();
+			let total = payRateCalculate();
 			alert("Your weekly pay rate is "+total+" THB");
 			return false;
 		}
