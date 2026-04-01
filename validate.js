@@ -16,14 +16,24 @@ function checkWorkDays() {
   }
 }
 
+function checkGender() {
+	let gender = document.querySelector('input[name="genderRad"]:checked');
+	
+	if (gender === null) {
+	  return false;
+	} else {
+	  return true;
+	}
+}
+
 function validateForm(){
 	if(!checkNID()){
 	  alert("Invalid value for National ID!");
 	  document.getElementById("nid").focus();
 	  return false;
 	}else{
-		if(!checkWorkDays()){
-		  alert("Invalid value for days of work!");
+		if(!checkGender()){
+		  alert("กรุณาเลือกเพศ (Gender)!");
 		  document.getElementById("workDays").focus();
 		  return false;
 		}else{
